@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Softwareplanung mit Struktogrammen - Informatik Klasse 9</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .presentation-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .slide {
+            display: none;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            padding: 60px;
+            overflow-y: auto;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #764ba2;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #667eea;
+            font-size: 1.6em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        h4 {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        p, li {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .highlight-box h3,
+        .highlight-box h4 {
+            color: white;
+        }
+
+        .info-box {
+            background: #f0f4ff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1em;
+        }
+
+        table th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+        }
+
+        .card h4 {
+            margin-top: 0;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #c7254e;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .nav-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .nav-button:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        .nav-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: scale(1);
+        }
+
+        .slide-counter {
+            color: white;
+            font-size: 1em;
+            font-weight: bold;
+        }
+
+        .title-slide {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            height: 100%;
+        }
+
+        .title-slide h1 {
+            font-size: 4em;
+            margin-bottom: 30px;
+        }
+
+        .title-slide .subtitle {
+            font-size: 1.8em;
+            color: #666;
+            margin-bottom: 50px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .badge.level-1 { background: #28a745; }
+        .badge.level-2 { background: #ffc107; color: #333; }
+        .badge.level-3 { background: #dc3545; }
+
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .checklist li:before {
+            content: "☐ ";
+            font-size: 1.3em;
+            margin-right: 10px;
+            color: #667eea;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            margin: 20px 0;
+        }
+
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #667eea;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -34px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+
+        .fullscreen-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            z-index: 1000;
+        }
+
+        .fullscreen-btn:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px;
+                font-size: 0.9em;
+            }
+
+            h1 { font-size: 2em; }
+            h2 { font-size: 1.6em; }
+            h3 { font-size: 1.3em; }
+
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="fullscreen-btn" onclick="toggleFullscreen()">Vollbild</button>
+
+    <div class="presentation-container">
+        <!-- Slide 1: Titel -->
+        <div class="slide active">
+            <div class="title-slide">
+                <h1>Software-Planung mit Struktogrammen</h1>
+                <p class="subtitle">Python-Konsolenprojekt für Klasse 9</p>
+                <div class="info-box" style="max-width: 600px;">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">Projektüberblick</h3>
+                    <p><strong>Dauer:</strong> 4 Unterrichtsstunden (3 Termine)</p>
+                    <p><strong>Ziel:</strong> Eigenständige Planung und Umsetzung eines Python-Programms</p>
+                    <p><strong>Methode:</strong> Struktogramm → Code → Präsentation</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Zeitplan -->
+        <div class="slide">
+            <h2>📅 Zeitplan</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>Stunde 1 (45 Min.)</h3>
+                    <p><strong>Wiederholung Struktogramme + Projektvorstellung</strong></p>
+                    <ul>
+                        <li>Gemeinsame Wiederholung mit Online-Tool</li>
+                        <li>Projektanforderungen kennenlernen</li>
+                        <li>Beispielprojekte ansehen</li>
+                        <li>Erste Ideen sammeln</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Stunde 2 (45 Min.)</h3>
+                    <p><strong>Planung & Start Programmierung</strong></p>
+                    <ul>
+                        <li>Struktogramm erstellen</li>
+                        <li>Lehrer-Kontrolle und Freigabe</li>
+                        <li>Beginn der Python-Programmierung</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Stunden 3-4 (90 Min.)</h3>
+                    <p><strong>Fertigstellung & Präsentation</strong></p>
+                    <ul>
+                        <li>Programm fertigstellen</li>
+                        <li>Testen und Fehler beheben</li>
+                        <li>2-Minuten-Kurzpräsentationen</li>
+                        <li>Abgabe der Dateien</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Lernziele -->
+        <div class="slide">
+            <h2>🎯 Lernziele</h2>
+            <div class="grid-2">
+                <div class="highlight-box">
+                    <h3>Planung & Konzeption</h3>
+                    <ul>
+                        <li>Eigenständige Planung eines Programms</li>
+                        <li>Verwendung von Struktogrammen</li>
+                        <li>Strukturierte Problemlösung</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Programmierung</h3>
+                    <ul>
+                        <li>Umsetzung in Python</li>
+                        <li>Anwendung der 3 Grundstrukturen</li>
+                        <li>Fehlersuche und -behebung</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Dokumentation</h3>
+                    <ul>
+                        <li>Code kommentieren</li>
+                        <li>Benutzerführung gestalten</li>
+                        <li>Projekt dokumentieren</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>Präsentation</h3>
+                    <ul>
+                        <li>Programm vorstellen</li>
+                        <li>Live-Demo durchführen</li>
+                        <li>Herausforderungen erklären</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Stunde 1 - Wiederholung -->
+        <div class="slide">
+            <h2>📚 Stunde 1: Wiederholung (20 Min.)</h2>
+
+            <h3>Gemeinsame Aufgabe: Taschenrechner</h3>
+            <div class="info-box">
+                <p><strong>Aufgabe:</strong> Erstellt ein Struktogramm für einen Taschenrechner mit 4 Grundrechenarten</p>
+            </div>
+
+            <h4>Schritte:</h4>
+            <ol>
+                <li>Erste Zahl eingeben</li>
+                <li>Rechenart wählen (+, -, *, /)</li>
+                <li>Zweite Zahl eingeben</li>
+                <li><strong>VERZWEIGUNG:</strong> Welche Rechenart?</li>
+                <li>Ergebnis berechnen und ausgeben</li>
+                <li><strong>SCHLEIFE:</strong> "Noch eine Rechnung?"</li>
+            </ol>
+
+            <h4>Sozialform:</h4>
+            <ul>
+                <li>5 Min. Einzelarbeit</li>
+                <li>5 Min. Partnerarbeit</li>
+                <li>10 Min. Klassengespräch</li>
+            </ul>
+
+            <div class="success-box">
+                <p><strong>Empfohlenes Tool:</strong> Structorizer (https://structorizer.fisch.lu/)</p>
+            </div>
+        </div>
+
+        <!-- Slide 5: Stunde 1 - Projektanforderungen -->
+        <div class="slide">
+            <h2>📋 Projektanforderungen</h2>
+
+            <div class="highlight-box">
+                <h3>Dein eigenes Python-Konsolenprogramm</h3>
+                <p>Du entwickelst in den nächsten 3 Stunden dein eigenes Python-Programm!</p>
+            </div>
+
+            <h3>Mindestanforderungen:</h3>
+            <div class="grid-2">
+                <div class="card">
+                    <h4>✓ Technisch</h4>
+                    <ul>
+                        <li>Konsolenprogramm (Text-Ein-/Ausgabe)</li>
+                        <li>Mindestens 30 Zeilen Code</li>
+                        <li>Programm muss funktionieren</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>✓ Strukturen</h4>
+                    <ul>
+                        <li><strong>Sequenz:</strong> Normale Abfolge</li>
+                        <li><strong>Verzweigung:</strong> if/elif/else</li>
+                        <li><strong>Schleife:</strong> while oder for</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>✓ Planung</h4>
+                    <ul>
+                        <li>Vollständiges Struktogramm</li>
+                        <li>Struktogramm vor Programmierung!</li>
+                        <li>Lehrer-Freigabe erforderlich</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>✓ Dokumentation</h4>
+                    <ul>
+                        <li>Code-Kommentare</li>
+                        <li>Benutzerführung im Programm</li>
+                        <li>Kurze Projektbeschreibung</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Abgabe -->
+        <div class="slide">
+            <h2>📦 Abgabe</h2>
+
+            <h3>Was muss abgegeben werden?</h3>
+            <div class="grid-3">
+                <div class="card">
+                    <h4>1. Python-Datei</h4>
+                    <p><code>name_projektname.py</code></p>
+                    <p>Dein fertiger Programmcode</p>
+                </div>
+
+                <div class="card">
+                    <h4>2. Struktogramm</h4>
+                    <p>Als PDF oder Bild</p>
+                    <p>Deine Planung</p>
+                </div>
+
+                <div class="card">
+                    <h4>3. Dokumentation</h4>
+                    <p>Im Code oder extra Datei</p>
+                    <p>Was macht das Programm?</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px;">Checkliste vor der Abgabe:</h3>
+            <div class="info-box">
+                <ul class="checklist">
+                    <li>Struktogramm erstellt und vollständig</li>
+                    <li>Programm startet ohne Fehler</li>
+                    <li>Alle 3 Grundstrukturen vorhanden</li>
+                    <li>Mindestens 30 Zeilen Code</li>
+                    <li>Code ist kommentiert</li>
+                    <li>Benutzereingaben sind klar beschrieben</li>
+                    <li>Programm getestet (verschiedene Eingaben)</li>
+                    <li>Dateien richtig benannt</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 7: Bewertung Überblick -->
+        <div class="slide">
+            <h2>📊 Bewertung (100 Punkte)</h2>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h4>📝 Planung (20 Punkte)</h4>
+                    <ul>
+                        <li>Vollständigkeit: 8 Punkte</li>
+                        <li>Korrektheit: 6 Punkte</li>
+                        <li>Übersichtlichkeit: 6 Punkte</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>💻 Umsetzung (40 Punkte)</h4>
+                    <ul>
+                        <li>Funktioniert: 15 Punkte</li>
+                        <li>3 Grundstrukturen: 10 Punkte</li>
+                        <li>Codequalität: 10 Punkte</li>
+                        <li>Umfang: 5 Punkte</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>📚 Dokumentation (20 Punkte)</h4>
+                    <ul>
+                        <li>Kommentare: 8 Punkte</li>
+                        <li>Benutzerführung: 6 Punkte</li>
+                        <li>Beschreibung: 6 Punkte</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>🌟 Kreativität (20 Punkte)</h4>
+                    <ul>
+                        <li>Originalität: 8 Punkte</li>
+                        <li>Schwierigkeitsgrad: 6 Punkte</li>
+                        <li>Präsentation: 6 Punkte</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px;">Notenschlüssel</h3>
+            <table>
+                <tr>
+                    <th>Punkte</th>
+                    <th>Note</th>
+                    <th>Punkte</th>
+                    <th>Note</th>
+                </tr>
+                <tr>
+                    <td>95-100</td>
+                    <td>1,0</td>
+                    <td>70-74</td>
+                    <td>3,5</td>
+                </tr>
+                <tr>
+                    <td>90-94</td>
+                    <td>1,5</td>
+                    <td>65-69</td>
+                    <td>4,0</td>
+                </tr>
+                <tr>
+                    <td>85-89</td>
+                    <td>2,0</td>
+                    <td>60-64</td>
+                    <td>4,5</td>
+                </tr>
+                <tr>
+                    <td>80-84</td>
+                    <td>2,5</td>
+                    <td>55-59</td>
+                    <td>5,0</td>
+                </tr>
+                <tr>
+                    <td>75-79</td>
+                    <td>3,0</td>
+                    <td>0-54</td>
+                    <td>6,0</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Slide 8: Level 1 Projekte -->
+        <div class="slide">
+            <h2>🟢 Level 1: Einstieg</h2>
+            <p class="badge level-1">Für unsichere Schüler</p>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h4>1. Zahlenraten-Spiel</h4>
+                    <p>Computer denkt sich Zahl (1-100), Nutzer muss raten</p>
+                    <ul>
+                        <li>Zufallszahl generieren</li>
+                        <li>Eingabe vergleichen</li>
+                        <li>Hinweise: zu hoch/niedrig</li>
+                        <li>Versuche zählen</li>
+                    </ul>
+                    <p><strong>Umfang:</strong> ~30-40 Zeilen</p>
+                </div>
+
+                <div class="card">
+                    <h4>2. Einfacher Taschenrechner</h4>
+                    <p>Zwei Zahlen, Rechenart wählen, Ergebnis</p>
+                    <ul>
+                        <li>Zwei Zahlen einlesen</li>
+                        <li>Operation wählen (+, -, *, /)</li>
+                        <li>Berechnung durchführen</li>
+                        <li>"Noch eine Rechnung?"</li>
+                    </ul>
+                    <p><strong>Umfang:</strong> ~35-45 Zeilen</p>
+                </div>
+
+                <div class="card">
+                    <h4>3. Quiz mit 5 Fragen</h4>
+                    <p>Multiple-Choice Fragen, Punktzahl am Ende</p>
+                    <ul>
+                        <li>5 Fragen nacheinander</li>
+                        <li>Antwort einlesen</li>
+                        <li>Richtig? → Punkt geben</li>
+                        <li>Endergebnis mit Bewertung</li>
+                    </ul>
+                    <p><strong>Umfang:</strong> ~40-50 Zeilen</p>
+                </div>
+            </div>
+
+            <div class="info-box" style="margin-top: 20px;">
+                <p><strong>💡 Tipp:</strong> Diese Projekte sind perfekt, wenn du dir noch unsicher bist. Sie erfüllen alle Anforderungen und sind gut machbar!</p>
+            </div>
+        </div>
+
+        <!-- Slide 9: Level 2 Projekte -->
+        <div class="slide">
+            <h2>🟡 Level 2: Standard</h2>
+            <p class="badge level-2">Für durchschnittliche Schüler</p>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h4>4. Vokabeltrainer</h4>
+                    <p>10 Vokabeln abfragen, Wiederholung falscher</p>
+                    <ul>
+                        <li>Liste mit 10 Vokabeln</li>
+                        <li>Zufällige Reihenfolge</li>
+                        <li>Falsche Vokabeln merken</li>
+                        <li>Statistik am Ende</li>
+                    </ul>
+                    <p><strong>Umfang:</strong> ~50-70 Zeilen</p>
+                    <p><span class="badge">Listen</span> <span class="badge">Zufall</span></p>
+                </div>
+
+                <div class="card">
+                    <h4>5. BMI-Rechner</h4>
+                    <p>Größe + Gewicht → BMI → Bewertung</p>
+                    <ul>
+                        <li>Größe und Gewicht eingeben</li>
+                        <li>BMI berechnen</li>
+                        <li>Kategorisierung</li>
+                        <li>Gesundheitstipps ausgeben</li>
+                    </ul>
+                    <p><strong>Umfang:</strong> ~45-60 Zeilen</p>
+                    <p><span class="badge">Mehrfache Verzweigungen</span></p>
+                </div>
+
+                <div class="card">
+                    <h4>6. Hangman (Galgenraten)</h4>
+                    <p>Wort raten durch Buchstaben, 6 Versuche</p>
+                    <ul>
+                        <li>Wortliste (5-10 Wörter)</li>
+                        <li>Buchstaben raten</li>
+                        <li>Fortschritt anzeigen: "_ A _ A _ E"</li>
+                        <li>Fehlversuche zählen</li>
+                    </ul>
+                    <p><strong>Umfang:</strong> ~60-80 Zeilen</p>
+                    <p><span class="badge">String-Manipulation</span></p>
+                </div>
+            </div>
+
+            <div class="warning-box" style="margin-top: 20px;">
+                <p><strong>⚠️ Achtung:</strong> Level 2 ist anspruchsvoller! Du solltest bereits sicher mit Python sein.</p>
+            </div>
+        </div>
+
+        <!-- Slide 10: Level 3 Projekte -->
+        <div class="slide">
+            <h2>🔴 Level 3: Fortgeschritten</h2>
+            <p class="badge level-3">Für starke Schüler</p>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h4>7. Passwort-Manager</h4>
+                    <p>Passwörter speichern und abrufen</p>
+                    <ul>
+                        <li>Master-Passwort</li>
+                        <li>Menü: hinzufügen/anzeigen/löschen</li>
+                        <li>Passwortstärke prüfen</li>
+                        <li>Dictionary-Struktur</li>
+                    </ul>
+                    <p><strong>Umfang:</strong> ~80-100 Zeilen</p>
+                </div>
+
+                <div class="card">
+                    <h4>8. Einkaufsliste</h4>
+                    <p>Artikel mit Preisen, Budget-Check</p>
+                    <ul>
+                        <li>Artikel hinzufügen/löschen</li>
+                        <li>Preise berechnen</li>
+                        <li>Budget-Warnung</li>
+                        <li>Sortierung nach Preis</li>
+                    </ul>
+                    <p><strong>Umfang:</strong> ~90-120 Zeilen</p>
+                </div>
+
+                <div class="card">
+                    <h4>9. Textadventure</h4>
+                    <p>Geschichte mit Entscheidungen</p>
+                    <ul>
+                        <li>Mehrere Szenen</li>
+                        <li>Viele Entscheidungspunkte</li>
+                        <li>Verschiedene Enden (mind. 3)</li>
+                        <li>Inventar-System</li>
+                    </ul>
+                    <p><strong>Umfang:</strong> ~100-150 Zeilen</p>
+                </div>
+
+                <div class="card">
+                    <h4>10. Schere-Stein-Papier Turnier</h4>
+                    <p>Best-of-5 mit Statistiken</p>
+                    <ul>
+                        <li>Gegen Computer spielen</li>
+                        <li>Wer zuerst 3 Siege hat</li>
+                        <li>Komplexe Gewinnlogik (9 Kombinationen)</li>
+                        <li>Statistik & Gewinnquote</li>
+                    </ul>
+                    <p><strong>Umfang:</strong> ~70-90 Zeilen</p>
+                </div>
+            </div>
+
+            <div class="success-box" style="margin-top: 20px;">
+                <p><strong>🎯 Challenge:</strong> Wenn du Level 3 schaffst, zeig was du drauf hast! Aber: Lieber ein kleineres Projekt fertig als ein großes nicht funktionierend!</p>
+            </div>
+        </div>
+
+        <!-- Slide 11: Python Hilfe 1 -->
+        <div class="slide">
+            <h2>🐍 Python Grundlagen - Teil 1</h2>
+
+            <h3>Eingabe und Ausgabe</h3>
+            <pre>
+# Ausgabe
+print("Hallo Welt!")
+
+# Eingabe (Text)
+name = input("Wie heißt du? ")
+print("Hallo", name)
+
+# Eingabe (Zahl)
+alter = int(input("Wie alt bist du? "))
+print("Du bist", alter, "Jahre alt")</pre>
+
+            <h3>Verzweigung (if-elif-else)</h3>
+            <pre>
+alter = int(input("Wie alt bist du? "))
+
+if alter >= 18:
+    print("Du bist erwachsen")
+elif alter >= 14:
+    print("Du bist jugendlich")
+else:
+    print("Du bist ein Kind")</pre>
+
+            <div class="info-box">
+                <p><strong>💡 Wichtig:</strong> Achte auf die Einrückungen! Python braucht korrekte Einrückungen (4 Leerzeichen oder 1 Tab).</p>
+            </div>
+        </div>
+
+        <!-- Slide 12: Python Hilfe 2 -->
+        <div class="slide">
+            <h2>🐍 Python Grundlagen - Teil 2</h2>
+
+            <h3>While-Schleife</h3>
+            <pre>
+weiterspielen = "ja"
+while weiterspielen == "ja":
+    print("Spiel läuft...")
+    # Hier kommt dein Spiel-Code
+    weiterspielen = input("Nochmal? (ja/nein) ")
+print("Spiel beendet!")</pre>
+
+            <h3>For-Schleife</h3>
+            <pre>
+# Von 0 bis 4
+for i in range(5):
+    print(f"Runde {i+1}")
+
+# Von 1 bis 10
+for i in range(1, 11):
+    print(i)</pre>
+
+            <h3>Zufallszahlen</h3>
+            <pre>
+import random
+
+# Zufallszahl von 1 bis 100
+zahl = random.randint(1, 100)
+print(zahl)
+
+# Zufälliges Element aus Liste
+farben = ["rot", "grün", "blau"]
+farbe = random.choice(farben)
+print(farbe)</pre>
+        </div>
+
+        <!-- Slide 13: Python Hilfe 3 -->
+        <div class="slide">
+            <h2>🐍 Python Grundlagen - Teil 3</h2>
+
+            <h3>Listen</h3>
+            <pre>
+# Liste erstellen
+woerter = ["Hund", "Katze", "Maus"]
+
+# Zugriff auf Element
+print(woerter[0])  # Hund
+print(woerter[1])  # Katze
+
+# Element hinzufügen
+woerter.append("Pferd")
+
+# Länge der Liste
+anzahl = len(woerter)  # 4
+
+# Durch Liste iterieren
+for wort in woerter:
+    print(wort)</pre>
+
+            <h3>Dictionary (Wörterbuch)</h3>
+            <pre>
+# Dictionary erstellen
+vokabeln = {
+    "Hund": "dog",
+    "Katze": "cat",
+    "Maus": "mouse"
+}
+
+# Zugriff
+print(vokabeln["Hund"])  # dog
+
+# Element hinzufügen
+vokabeln["Pferd"] = "horse"
+
+# Durch Dictionary iterieren
+for deutsch, englisch in vokabeln.items():
+    print(f"{deutsch} = {englisch}")</pre>
+        </div>
+
+        <!-- Slide 14: Tipps für Schüler -->
+        <div class="slide">
+            <h2>💡 Tipps für den Erfolg</h2>
+
+            <div class="grid-2">
+                <div class="success-box">
+                    <h3>✅ Das solltest du tun:</h3>
+                    <ul>
+                        <li>Struktogramm ZUERST erstellen</li>
+                        <li>Klein anfangen, dann erweitern</li>
+                        <li>Nach jedem Schritt testen</li>
+                        <li>Code kommentieren</li>
+                        <li>Bei Problemen Lehrer fragen</li>
+                        <li>Realistische Ziele setzen</li>
+                    </ul>
+                </div>
+
+                <div class="warning-box">
+                    <h3>❌ Das solltest du vermeiden:</h3>
+                    <ul>
+                        <li>Ohne Plan direkt programmieren</li>
+                        <li>Zu komplexes Projekt wählen</li>
+                        <li>Erst am Ende testen</li>
+                        <li>Beispiele einfach kopieren</li>
+                        <li>Aufgeben bei ersten Fehlern</li>
+                        <li>Nicht rechtzeitig fertig werden</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px;">Zeitmanagement</h3>
+            <table>
+                <tr>
+                    <th>Phase</th>
+                    <th>Zeit</th>
+                    <th>Was tun?</th>
+                </tr>
+                <tr>
+                    <td>Planung</td>
+                    <td>20-30 Min.</td>
+                    <td>Struktogramm erstellen</td>
+                </tr>
+                <tr>
+                    <td>Grundgerüst</td>
+                    <td>20-30 Min.</td>
+                    <td>Hauptfunktion programmieren</td>
+                </tr>
+                <tr>
+                    <td>Details</td>
+                    <td>30-40 Min.</td>
+                    <td>Verzweigungen, Details</td>
+                </tr>
+                <tr>
+                    <td>Testen</td>
+                    <td>20-30 Min.</td>
+                    <td>Fehler finden und beheben</td>
+                </tr>
+                <tr>
+                    <td>Dokumentation</td>
+                    <td>10-15 Min.</td>
+                    <td>Kommentare, Beschreibung</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Slide 15: Häufige Fehler -->
+        <div class="slide">
+            <h2>🐛 Häufige Fehler & Lösungen</h2>
+
+            <div class="card" style="margin-bottom: 20px;">
+                <h3>Problem: "Mein Programm stürzt ab!"</h3>
+                <p><strong>Lösung:</strong></p>
+                <ul>
+                    <li>Lies die Fehlermeldung (Traceback)</li>
+                    <li>Wo steht die Zeilennummer?</li>
+                    <li>Prüfe Syntax: Klammern, Anführungszeichen, Doppelpunkte</li>
+                    <li>Teste Schritt für Schritt</li>
+                </ul>
+            </div>
+
+            <div class="card" style="margin-bottom: 20px;">
+                <h3>Problem: "Die Schleife hört nicht auf!"</h3>
+                <p><strong>Lösung:</strong></p>
+                <ul>
+                    <li>Prüfe die Abbruchbedingung</li>
+                    <li>Wird die Bedingung irgendwann erfüllt?</li>
+                    <li>Teste mit print() was in Variablen steht</li>
+                    <li>Notfall: Strg+C bricht Programm ab</li>
+                </ul>
+            </div>
+
+            <div class="card" style="margin-bottom: 20px;">
+                <h3>Problem: "Ich bin schon fertig!" (nach 20 Min.)</h3>
+                <p><strong>Lösung:</strong></p>
+                <ul>
+                    <li>Füge Error-Handling hinzu (falsche Eingaben abfangen)</li>
+                    <li>Erweitere die Funktionalität</li>
+                    <li>Verbessere die Benutzerführung</li>
+                    <li>Füge Statistiken hinzu</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Problem: "Das ist zu schwer!"</h3>
+                <p><strong>Lösung:</strong></p>
+                <ul>
+                    <li>Vereinfache dein Projekt</li>
+                    <li>Teile es in kleinere Schritte</li>
+                    <li>Frage den Lehrer um Hilfe</li>
+                    <li>Schau dir Level 1 Projekte an</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 16: Die 3 Grundstrukturen -->
+        <div class="slide">
+            <h2>🏗️ Die 3 Grundstrukturen</h2>
+
+            <div class="grid-3">
+                <div class="card">
+                    <h3>1️⃣ Sequenz</h3>
+                    <p><strong>= Normale Abfolge</strong></p>
+                    <p>Befehle werden nacheinander ausgeführt</p>
+                    <pre>
+print("Schritt 1")
+print("Schritt 2")
+print("Schritt 3")</pre>
+                    <div class="info-box">
+                        <p>Das ist die einfachste Struktur. Alles läuft der Reihe nach ab.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>2️⃣ Verzweigung</h3>
+                    <p><strong>= Entscheidung</strong></p>
+                    <p>Programm wählt einen Weg</p>
+                    <pre>
+if alter >= 18:
+    print("Erwachsen")
+else:
+    print("Kind")</pre>
+                    <div class="info-box">
+                        <p>Je nach Bedingung wird unterschiedlicher Code ausgeführt.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>3️⃣ Schleife</h3>
+                    <p><strong>= Wiederholung</strong></p>
+                    <p>Code wird mehrfach ausgeführt</p>
+                    <pre>
+while not gewonnen:
+    tipp = input("Rate: ")
+    # Prüfen...</pre>
+                    <div class="info-box">
+                        <p>Solange eine Bedingung wahr ist, wird der Code wiederholt.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 30px;">
+                <h3>⚠️ Wichtig für dein Projekt:</h3>
+                <p>Alle 3 Grundstrukturen müssen in deinem Programm vorkommen! Markiere sie in deinem Struktogramm und in deinem Code mit Kommentaren.</p>
+            </div>
+        </div>
+
+        <!-- Slide 17: Stunde 2 Details -->
+        <div class="slide">
+            <h2>⚙️ Stunde 2: Arbeitsphase</h2>
+
+            <h3>Phase 1: Struktogramm erstellen (25 Min.)</h3>
+            <div class="info-box">
+                <p><strong>Arbeitsauftrag:</strong></p>
+                <ol>
+                    <li>Erstelle dein Struktogramm (digital oder Papier)</li>
+                    <li>Zeige es dem Lehrer zur Kontrolle</li>
+                    <li>Erst nach Freigabe: Mit Programmierung beginnen</li>
+                </ol>
+            </div>
+
+            <h3>Der Lehrer prüft:</h3>
+            <ul>
+                <li>✓ Ist das Struktogramm vollständig?</li>
+                <li>✓ Sind alle 3 Grundstrukturen enthalten?</li>
+                <li>✓ Ist die Logik nachvollziehbar?</li>
+                <li>✓ Ist das Projekt im Zeitrahmen machbar?</li>
+            </ul>
+
+            <h3 style="margin-top: 30px;">Phase 2: Start Programmierung (20 Min.)</h3>
+            <div class="success-box">
+                <p><strong>Nach Freigabe des Struktogramms:</strong></p>
+                <ul>
+                    <li>Beginne mit der Umsetzung in Python</li>
+                    <li>Übernehme die Struktur aus dem Struktogramm</li>
+                    <li>Kommentiere deinen Code mit den Struktogramm-Schritten</li>
+                    <li>Teste nach jedem Schritt!</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>💡 Tipp:</strong> Fang mit dem Grundgerüst an, Details kommen später!</p>
+            </div>
+        </div>
+
+        <!-- Slide 18: Stunden 3-4 Details -->
+        <div class="slide">
+            <h2>🏁 Stunden 3-4: Fertigstellung</h2>
+
+            <h3>Phase 1: Freies Arbeiten (60 Min.)</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Nach 30 Min: Meilenstein 1</h4>
+                    <p><strong>Grundfunktion muss laufen!</strong></p>
+                    <p>Dein Programm muss in der Basis funktionieren, auch wenn noch nicht alles perfekt ist.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>Nach 50 Min: Meilenstein 2</h4>
+                    <p><strong>Programm fertig!</strong></p>
+                    <p>Alle Funktionen implementiert, nur noch Feinschliff und Kommentare.</p>
+                </div>
+            </div>
+
+            <h3>Phase 2: Präsentationen (25 Min.)</h3>
+            <div class="highlight-box">
+                <h4>Jeder Schüler präsentiert 2 Minuten:</h4>
+                <ol>
+                    <li><strong>Was macht dein Programm?</strong> (30 Sek.)</li>
+                    <li><strong>Live-Demo</strong> (60 Sek.)</li>
+                    <li><strong>Eine Herausforderung, die du gelöst hast</strong> (30 Sek.)</li>
+                </ol>
+            </div>
+
+            <div class="info-box" style="margin-top: 20px;">
+                <p><strong>Klassengespräch danach:</strong></p>
+                <ul>
+                    <li>Welche Projekte waren besonders kreativ?</li>
+                    <li>Was habt ihr gelernt?</li>
+                    <li>Was war am schwierigsten?</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 19: Beispiel Zahlenraten -->
+        <div class="slide">
+            <h2>📝 Beispiel: Zahlenraten-Spiel</h2>
+
+            <h3>Struktogramm-Überblick:</h3>
+            <div class="info-box">
+                <pre style="background: white; color: #333; font-size: 0.9em;">
+┌─────────────────────────────────┐
+│ Import random                   │  ← Sequenz
+├─────────────────────────────────┤
+│ Geheimzahl = random(1,100)      │
+├─────────────────────────────────┤
+│ Versuche = 0                    │
+├─────────────────────────────────┤
+│ Gewonnen = False                │
+├─────────────────────────────────┤
+│ SOLANGE nicht gewonnen:         │  ← Schleife (while)
+│ ┌─────────────────────────────┐ │
+│ │ Tipp eingeben               │ │
+│ │ Versuche += 1               │ │
+│ │ IST Tipp = Geheimzahl?      │ │  ← Verzweigung (if)
+│ │   JA: Gewonnen = True       │ │
+│ │   IST Tipp < Geheimzahl?    │ │
+│ │     JA: "Zu niedrig!"       │ │
+│ │     NEIN: "Zu hoch!"        │ │
+│ └─────────────────────────────┘ │
+├─────────────────────────────────┤
+│ Gratulation ausgeben            │
+├─────────────────────────────────┤
+│ Versuche ausgeben               │
+└─────────────────────────────────┘</pre>
+            </div>
+
+            <div class="success-box">
+                <p><strong>✓ Alle 3 Strukturen enthalten!</strong></p>
+                <p>✓ Sequenz: Import, Initialisierung, Ausgabe<br>
+                ✓ Verzweigung: Vergleich der Zahlen<br>
+                ✓ Schleife: Solange nicht gewonnen</p>
+            </div>
+        </div>
+
+        <!-- Slide 20: Abschluss -->
+        <div class="slide">
+            <div class="title-slide">
+                <h1>Viel Erfolg! 🚀</h1>
+
+                <div class="highlight-box" style="max-width: 700px; margin-top: 50px;">
+                    <h3>Denk daran:</h3>
+                    <ul style="text-align: left; font-size: 1.2em;">
+                        <li>Planung ist das A und O</li>
+                        <li>Klein anfangen, dann erweitern</li>
+                        <li>Testen, testen, testen!</li>
+                        <li>Bei Problemen: Lehrer fragen</li>
+                        <li>Lieber klein und funktionierend als groß und kaputt</li>
+                    </ul>
+                </div>
+
+                <div class="success-box" style="max-width: 700px; margin-top: 40px;">
+                    <h3>Das Wichtigste:</h3>
+                    <p style="font-size: 1.3em; margin: 0;"><strong>Habe Spaß am Programmieren! 🎉</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+        <button class="nav-button" id="prevBtn" onclick="changeSlide(-1)">← Zurück</button>
+        <span class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">20</span>
+        </span>
+        <button class="nav-button" id="nextBtn" onclick="changeSlide(1)">Weiter →</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(n) {
+            if (n > totalSlides) {
+                currentSlide = totalSlides;
+            } else if (n < 1) {
+                currentSlide = 1;
+            } else {
+                currentSlide = n;
+            }
+
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+            slides[currentSlide - 1].scrollTop = 0;
+
+            document.getElementById('currentSlide').textContent = currentSlide;
+
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                changeSlide(1);
+            } else if (e.key === 'Home') {
+                showSlide(1);
+            } else if (e.key === 'End') {
+                showSlide(totalSlides);
+            }
+        });
+
+        // Fullscreen toggle
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // Touch/Swipe support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                changeSlide(1);
+            }
+            if (touchEndX > touchStartX + 50) {
+                changeSlide(-1);
+            }
+        }
+
+        // Initialize
+        showSlide(1);
+    </script>
+</body>
+</html>
